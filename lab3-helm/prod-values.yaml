@@ -1,0 +1,4 @@
+# Partie 4 - etape 8 : surcharge pour l'environnement de production
+replicaCount: 5
+env:
+  name: production
