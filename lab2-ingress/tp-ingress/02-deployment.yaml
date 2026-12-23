@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-server
+  namespace: tp-ingress
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: echo-server}
+  template:
+    metadata:
+      labels: {app: echo-server}
+    spec:
+      containers:
+      - name: echo
+        # Correction : k8s.gcr.io est obsolete (redirige vers registry.k8s.io).
+        # Meme image, nouveau registre officiel.
+        image: registry.k8s.io/echoserver:1.10
+        ports:
+        - containerPort: 8080
+        readinessProbe:          # <- cle
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 2
