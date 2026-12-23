@@ -1,0 +1,20 @@
+# Lab 1 - Etape 1 : Deployment nginx (2 replicas)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx          # le Deployment gere les pods qui ont ce label
+  template:
+    metadata:
+      labels:
+        app: nginx        # label pose sur chaque pod cree
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80

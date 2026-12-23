@@ -1,0 +1,12 @@
+# Lab 1 - Etape 3 : Service ClusterIP (acces interne au cluster uniquement)
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx            # envoie le trafic vers les pods app=nginx
+  ports:
+  - port: 80              # port du service dans le cluster
+    targetPort: 80        # port du conteneur nginx
