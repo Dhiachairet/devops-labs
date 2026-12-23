@@ -1,0 +1,18 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+lab5-terraform/terraform-local-tp/01-hello-world/hello.txt
+
+# Screenshots and lab reports stay local
+captures/
+*.tex
+*.pdf
+*.docx
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
