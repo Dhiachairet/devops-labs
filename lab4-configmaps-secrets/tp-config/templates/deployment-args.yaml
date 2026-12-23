@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-args
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: args-demo
+  template:
+    metadata:
+      labels:
+        app: args-demo
+    spec:
+      containers:
+        - name: app
+          image: busybox
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "Running with user=$(cat /secret/username) and color=$(cat /config/color)"
+              sleep 3600
+          volumeMounts:
+            - name: secret-volume
+              mountPath: /secret
+              readOnly: true
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: {{ .Release.Name }}-secret
+        - name: config-volume
+          configMap:
+            name: {{ .Release.Name }}-config
