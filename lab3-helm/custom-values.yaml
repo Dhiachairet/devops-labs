@@ -1,0 +1,11 @@
+# Partie 3 - valeurs personnalisees pour bitnami/nginx
+replicaCount: 3
+image:
+  # Correction : le document met "tag: 1.25" mais depuis aout 2025 Bitnami ne publie
+  # plus que le tag "latest" gratuitement -> 1.25 donnerait ImagePullBackOff.
+  tag: latest
+service:
+  type: ClusterIP
+ingress:
+  enabled: true
+  hostname: nginx.local
